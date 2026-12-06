@@ -34,7 +34,7 @@ def test_manifest_schema_and_boundaries():
     assert m["category"] == "control"
     assert m["kind"] == "library"
     assert m["status"] == "active"
-    assert m["visibility"] == "private"
+    assert m["visibility"] == "public"
     assert m["entrypoints"] == {"library": "agents_heart"}
     assert m["boundaries"]["network"] == "none"
     assert m["boundaries"]["data"] == "user-local"
