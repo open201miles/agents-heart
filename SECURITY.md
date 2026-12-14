@@ -19,8 +19,7 @@ Security fixes target the latest `0.2.x` release line on `main`.
 ### Reporting a Vulnerability
 Please **do not** disclose security vulnerabilities in public issues.
 Report issues privately via:
-- GitHub Private Vulnerability Reporting (Security Advisories) on `open201miles/agents-heart`
-- Email: `security@ellmos.ai` or `security@open-bricks.org`
+- [GitHub Private Vulnerability Reporting (Security Advisories)](https://github.com/open201miles/agents-heart/security/advisories/new) on `open201miles/agents-heart`
 
 Target initial response time: within **48 hours**.
 
@@ -40,7 +39,6 @@ Sicherheitskorrekturen richten sich an die aktuelle `0.2.x`-Linie auf `main`.
 
 ### Sicherheitslücken melden
 Bitte Sicherheitslücken **nicht** in öffentlichen Issues melden, sondern vertraulich über:
-- GitHub Private Vulnerability Reporting (Security Advisories) in `open201miles/agents-heart`
-- E-Mail: `security@ellmos.ai` oder `security@open-bricks.org`
+- [GitHub Private Vulnerability Reporting (Security Advisories)](https://github.com/open201miles/agents-heart/security/advisories/new) in `open201miles/agents-heart`
 
 Angestrebte Erstreaktionszeit: innerhalb von **48 Stunden**.

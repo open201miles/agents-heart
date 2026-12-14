@@ -20,7 +20,7 @@ We are committed to making participation in `agents-heart` a respectful, constru
 - Bypassing fail-closed authorization or profile-deletion safety checks.
 
 ### Enforcement
-Maintainers may remove or reject contributions that violate this Code of Conduct. Reports can be sent privately via the contacts listed in [SECURITY.md](SECURITY.md).
+Maintainers may remove or reject contributions that violate this Code of Conduct. Confidential reports can be submitted via [GitHub Private Reporting](https://github.com/open201miles/agents-heart/security/advisories/new) as documented in [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -40,4 +40,4 @@ Wir setzen uns für einen respektvollen, konstruktiven und belästigungsfreien U
 - Umgehung von fail-closed Autorisierungs- oder Profil-Löschprüfungen.
 
 ### Durchsetzung
-Maintainer dürfen Beiträge ablehnen oder entfernen, die gegen diesen Verhaltenskodex verstoßen. Meldungen können vertraulich über die in [SECURITY.md](SECURITY.md) genannten Kontakte erfolgen.
+Maintainer dürfen Beiträge ablehnen oder entfernen, die gegen diesen Verhaltenskodex verstoßen. Vertrauliche Meldungen können über [GitHub Private Reporting](https://github.com/open201miles/agents-heart/security/advisories/new) gemäß [SECURITY.md](SECURITY.md) eingereicht werden.

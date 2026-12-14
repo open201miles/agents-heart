@@ -7,8 +7,8 @@
 [![Version](https://img.shields.io/badge/version-0.2.0-blue)](pyproject.toml)
 [![Python](https://img.shields.io/badge/python-3.11%20|%203.12%20|%203.13-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Tests](https://img.shields.io/badge/pytest-23%20passed-brightgreen)](tests/)
-[![Verified](https://img.shields.io/badge/verified-2026--11--19-informational)](CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/pytest-25%20passed-brightgreen)](tests/)
+[![Verified](https://img.shields.io/badge/verified-2026--12--06-informational)](CHANGELOG.md)
 
 **Language / Sprache:** **English** | [Deutsch](README_de.md)
 

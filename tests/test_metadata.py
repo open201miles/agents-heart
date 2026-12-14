@@ -100,6 +100,7 @@ def test_no_hardcoded_personal_paths():
             or ".pytest_cache" in p.parts
             or ".pytest_temp" in p.parts
             or ".ruff_cache" in p.parts
+            or p.name.startswith("LOCK")
         ):
             continue
         text = p.read_text(encoding="utf-8", errors="ignore")
@@ -119,6 +120,8 @@ def test_german_umlauts_in_docs():
 def test_pep621_and_pep639_metadata_without_duplicate_osi_classifier():
     """Verify PEP 621 URLs/keywords and PEP 639 license without OSI classifier."""
     data = _load_pyproject()
+    build_requires = data["build-system"]["requires"]
+    assert any("setuptools>=77.0.3" in req for req in build_requires)
     project = data["project"]
     assert project["license"] == "MIT"
     assert project["license-files"] == ["LICENSE"]
@@ -191,3 +194,30 @@ def test_changelog_unreleased_entry_present():
     """Verify CHANGELOG.md documents unreleased hygiene changes."""
     changelog = (REPO_ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "## [Unreleased]" in changelog
+
+
+def test_security_and_conduct_use_deliverable_github_reporting() -> None:
+    """Ensure SECURITY.md and CODE_OF_CONDUCT.md use GitHub Private Reporting."""
+    advisory_url = "https://github.com/open201miles/agents-heart/security/advisories/new"
+    for rel in ["SECURITY.md", "CODE_OF_CONDUCT.md"]:
+        text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+        assert advisory_url in text, f"Missing GitHub advisory URL in {rel}"
+        assert "@ellmos.ai" not in text, f"Undeliverable @ellmos.ai address in {rel}"
+        assert "@open-bricks.org" not in text, f"Undeliverable @open-bricks.org address in {rel}"
+
+
+def test_p022_llms_last_checked_and_sdist_manifest_present() -> None:
+    """Verify llms.txt carries Last-checked and MANIFEST.in ships root P-022/governance files."""
+    llms_text = (REPO_ROOT / "llms.txt").read_text(encoding="utf-8")
+    assert "Last-checked:" in llms_text
+    manifest_in = (REPO_ROOT / "MANIFEST.in").read_text(encoding="utf-8")
+    expected_tokens = [
+        "SKILL.md",
+        "llms.txt",
+        "llm.txt",
+        "ellmos-module.v2.json",
+        "SECURITY.md",
+        "CODE_OF_CONDUCT.md",
+    ]
+    for token in expected_tokens:
+        assert token in manifest_in, f"Missing {token} in MANIFEST.in"

@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Unreleased]
+### Fixed
+- Aligned `tests/test_metadata.py` manifest visibility assertion (`"public"`) with `ellmos-module.v2.json` and public repository state to restore CI on `main` and unblock Dependabot PRs.
+- Raised `[build-system].requires` floor to `setuptools>=77.0.3` for PEP 639 `license` / `license-files` compliance, added `MANIFEST.in` sdist coverage, CWD-safe `tests/conftest.py`, and `Last-checked` metadata in `llms.txt`.
+- Replaced undeliverable email addresses in `SECURITY.md` and `CODE_OF_CONDUCT.md` with GitHub Private Vulnerability Reporting (`/security/advisories/new`).
+
 ### Added
 - Cross-OS CI matrix workflow (`.github/workflows/ci.yml`: Ubuntu/Windows/macOS on Python 3.11–3.13 with `workflow_dispatch` and `contents: read` permissions), Dependabot configuration (`.github/dependabot.yml`), and bilingual issue templates (`.github/ISSUE_TEMPLATE/`).
 - Bilingual governance documentation (`CODE_OF_CONDUCT.md`, `SECURITY.md`, `CONTRIBUTING.md`) and LLM entrypoints (`SKILL.md`, `llms.txt`, `llm.txt`).

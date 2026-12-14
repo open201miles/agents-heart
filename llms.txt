@@ -9,6 +9,7 @@
 - **Network Access:** None (`boundaries.network: "none"`)
 - **License:** MIT ([LICENSE](LICENSE))
 - **Languages:** English ([README.md](README.md)), German ([README_de.md](README_de.md))
+- **Last-checked:** 2026-12-06
 
 ## Core Interfaces
 - `authorize_role(role_id: str, mode: str) -> RoleContract`: Fail-closed role & execution mode check (`safe` / `full`). Raises `AssignmentDenied`.

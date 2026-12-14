@@ -1,0 +1,14 @@
+include LICENSE
+include CHANGELOG.md
+include README.md
+include README_de.md
+include SKILL.md
+include llms.txt
+include llm.txt
+include ellmos-module.v2.json
+include SECURITY.md
+include CODE_OF_CONDUCT.md
+include CONTRIBUTING.md
+include TODO.md
+recursive-include assets *.png *.svg
+recursive-include tests *.py
