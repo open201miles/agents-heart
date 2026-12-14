@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Fixed
+- Security contact fallback (2026-12-14): private vulnerability reporting is not enabled for this repository and blank issues are disabled, so `SECURITY.md` (EN/DE) now adds a detail-free "Security contact request" issue template as fallback and `CODE_OF_CONDUCT.md` routes conduct reports to a detail-free "Conduct contact request" template instead of the security advisory form. No monitored mailbox; response times are best-effort targets. Contract test `test_contact_fallback_works_while_private_reporting_is_disabled`.
 - Aligned `tests/test_metadata.py` manifest visibility assertion (`"public"`) with `ellmos-module.v2.json` and public repository state to restore CI on `main` and unblock Dependabot PRs.
 - Raised `[build-system].requires` floor to `setuptools>=77.0.3` for PEP 639 `license` / `license-files` compliance, added `MANIFEST.in` sdist coverage, CWD-safe `tests/conftest.py`, and `Last-checked` metadata in `llms.txt`.
 - Replaced undeliverable email addresses in `SECURITY.md` and `CODE_OF_CONDUCT.md` with GitHub Private Vulnerability Reporting (`/security/advisories/new`).
