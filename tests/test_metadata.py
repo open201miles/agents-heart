@@ -197,13 +197,37 @@ def test_changelog_unreleased_entry_present():
 
 
 def test_security_and_conduct_use_deliverable_github_reporting() -> None:
-    """Ensure SECURITY.md and CODE_OF_CONDUCT.md use GitHub Private Reporting."""
+    """Ensure SECURITY.md and CODE_OF_CONDUCT.md use deliverable GitHub channels only."""
     advisory_url = "https://github.com/open201miles/agents-heart/security/advisories/new"
+    security = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
+    assert advisory_url in security, "Missing GitHub advisory URL in SECURITY.md"
     for rel in ["SECURITY.md", "CODE_OF_CONDUCT.md"]:
         text = (REPO_ROOT / rel).read_text(encoding="utf-8")
-        assert advisory_url in text, f"Missing GitHub advisory URL in {rel}"
-        assert "@ellmos.ai" not in text, f"Undeliverable @ellmos.ai address in {rel}"
-        assert "@open-bricks.org" not in text, f"Undeliverable @open-bricks.org address in {rel}"
+        for dead in ("@ellmos.ai", "@open-bricks.org", "@lukasgeiger.com"):
+            assert dead not in text, f"Undeliverable {dead} address in {rel}"
+
+
+def test_contact_fallback_works_while_private_reporting_is_disabled() -> None:
+    """PVR is off and blank issues are disabled: issues/new links must name a template."""
+    tpl_dir = REPO_ROOT / ".github" / "ISSUE_TEMPLATE"
+
+    def tpl(name: str) -> str:
+        return (tpl_dir / name).read_text(encoding="utf-8")
+
+    assert "blank_issues_enabled: false" in tpl("config.yml")
+    assert "Do NOT write any vulnerability details" in tpl("security-contact.md")
+    assert "Do NOT write any details" in tpl("conduct-contact.md")
+    expected = {
+        "SECURITY.md": ("security-contact.md", "Security%20contact%20request"),
+        "CODE_OF_CONDUCT.md": ("conduct-contact.md", "Conduct%20contact%20request"),
+    }
+    for rel, (template, title) in expected.items():
+        text = (REPO_ROOT / rel).read_text(encoding="utf-8")
+        links = re.findall(r"issues/new\?[^)\s]*", text)
+        assert len(links) == 2, f"{rel}: expected one fallback link per language, got {links}"
+        for link in links:
+            assert f"template={template}" in link and f"title={title}" in link, link
+    assert "best-effort" in (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
 
 
 def test_p022_llms_last_checked_and_sdist_manifest_present() -> None:

@@ -20,7 +20,7 @@ We are committed to making participation in `agents-heart` a respectful, constru
 - Bypassing fail-closed authorization or profile-deletion safety checks.
 
 ### Enforcement
-Maintainers may remove or reject contributions that violate this Code of Conduct. Confidential reports can be submitted via [GitHub Private Reporting](https://github.com/open201miles/agents-heart/security/advisories/new) as documented in [SECURITY.md](SECURITY.md).
+Maintainers may remove or reject contributions that violate this Code of Conduct. To report a conduct concern confidentially, open a [detail-free contact request](https://github.com/open201miles/agents-heart/issues/new?template=conduct-contact.md&title=Conduct%20contact%20request) (issue without details); a maintainer will then arrange a private channel (best effort). Do not post details about the incident or the people involved in a public issue. Security vulnerabilities follow [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -40,4 +40,4 @@ Wir setzen uns für einen respektvollen, konstruktiven und belästigungsfreien U
 - Umgehung von fail-closed Autorisierungs- oder Profil-Löschprüfungen.
 
 ### Durchsetzung
-Maintainer dürfen Beiträge ablehnen oder entfernen, die gegen diesen Verhaltenskodex verstoßen. Vertrauliche Meldungen können über [GitHub Private Reporting](https://github.com/open201miles/agents-heart/security/advisories/new) gemäß [SECURITY.md](SECURITY.md) eingereicht werden.
+Maintainer dürfen Beiträge ablehnen oder entfernen, die gegen diesen Verhaltenskodex verstoßen. Für eine vertrauliche Meldung eine [detailfreie Kontaktanfrage](https://github.com/open201miles/agents-heart/issues/new?template=conduct-contact.md&title=Conduct%20contact%20request) (Issue ohne Details) eröffnen; ein Maintainer vereinbart dann einen vertraulichen Kanal (Best Effort). Keine Details zum Vorfall oder zu beteiligten Personen in ein öffentliches Issue schreiben. Sicherheitslücken folgen [SECURITY.md](SECURITY.md).
