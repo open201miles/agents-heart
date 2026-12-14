@@ -39,7 +39,7 @@ def test_manifest_schema_and_boundaries():
     assert m["boundaries"]["network"] == "none"
     assert m["boundaries"]["data"] == "user-local"
     assert set(m["boundaries"]["platforms"]) == {"windows", "macos", "linux"}
-    assert m["source_of_truth"]["repository"] == "https://github.com/ellmos-ai/agents-heart"
+    assert m["source_of_truth"]["repository"] == "https://github.com/open201miles/agents-heart"
 
 
 def test_license_exists_and_is_mit():
@@ -198,7 +198,7 @@ def test_changelog_unreleased_entry_present():
 
 def test_security_and_conduct_use_deliverable_github_reporting() -> None:
     """Ensure SECURITY.md and CODE_OF_CONDUCT.md use GitHub Private Reporting."""
-    advisory_url = "https://github.com/ellmos-ai/agents-heart/security/advisories/new"
+    advisory_url = "https://github.com/open201miles/agents-heart/security/advisories/new"
     for rel in ["SECURITY.md", "CODE_OF_CONDUCT.md"]:
         text = (REPO_ROOT / rel).read_text(encoding="utf-8")
         assert advisory_url in text, f"Missing GitHub advisory URL in {rel}"
