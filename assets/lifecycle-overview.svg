@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="agents-heart fail-closed control layer overview">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'Cascadia Code', Consolas, Monaco, ui-monospace, monospace; }
+    </style>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14" />
+      <stop offset="55%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <linearGradient id="card-rose" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b2e" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185" />
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect width="960" height="360" rx="14" fill="url(#bg)" />
+  <rect x="1" y="1" width="958" height="358" rx="13" fill="none" stroke="#1e293b" stroke-width="1.5" />
+
+  <!-- Subtle grid -->
+  <g opacity="0.06" stroke="#94a3b8" stroke-width="1">
+    <path d="M0 72 H960 M0 144 H960 M0 216 H960 M0 288 H960" />
+    <path d="M120 0 V360 M240 0 V360 M360 0 V360 M480 0 V360 M600 0 V360 M720 0 V360 M840 0 V360" />
+  </g>
+
+  <!-- Header -->
+  <text x="36" y="42" class="sans" font-size="18" font-weight="700" fill="#f8fafc">agents-heart · Fail-Closed Control Seams</text>
+  <text x="36" y="64" class="sans" font-size="12" fill="#94a3b8">Pure Python stdlib · Zero network I/O · Immutable receipts · PEP 561 typed (py.typed)</text>
+  <rect x="812" y="26" width="112" height="24" rx="12" fill="#1f2937" stroke="#fb7185" stroke-width="1" />
+  <text x="868" y="42" text-anchor="middle" class="mono" font-size="11" fill="#fda4af">v0.2.0 · MIT</text>
+
+  <!-- Stage 1: Role Contract -->
+  <rect x="36" y="92" width="272" height="196" rx="10" fill="url(#card-rose)" stroke="#fb7185" stroke-width="1.2" />
+  <rect x="36" y="92" width="272" height="34" rx="10" fill="#311728" />
+  <rect x="36" y="114" width="272" height="12" fill="#311728" />
+  <text x="54" y="114" class="sans" font-size="12" font-weight="700" fill="#fda4af">1 · ROLE AUTHORIZATION</text>
+  <text x="54" y="148" class="mono" font-size="12" font-weight="600" fill="#f8fafc">authorize_role(role_id, mode)</text>
+  <text x="54" y="172" class="sans" font-size="11" fill="#cbd5e1">4 versioned roles (v1):</text>
+  <text x="54" y="191" class="mono" font-size="10.5" fill="#94a3b8">• hintergrund_worker  • task_worker</text>
+  <text x="54" y="208" class="mono" font-size="10.5" fill="#94a3b8">• boss_routing        • expert_role</text>
+  <text x="54" y="232" class="sans" font-size="11" fill="#cbd5e1">Modes: <tspan class="mono" fill="#38bdf8">"safe"</tspan> | <tspan class="mono" fill="#38bdf8">"full"</tspan></text>
+  <text x="54" y="250" class="sans" font-size="11" fill="#cbd5e1">Rights: <tspan class="mono" fill="#34d399">task.claim</tspan>, <tspan class="mono" fill="#34d399">task.execute</tspan></text>
+  <text x="54" y="272" class="mono" font-size="10.5" fill="#fb7185">fail-closed → AssignmentDenied</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="308" y1="190" x2="342" y2="190" stroke="#fb7185" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Stage 2: Assignment Correlation -->
+  <rect x="344" y="92" width="272" height="196" rx="10" fill="url(#card-rose)" stroke="#38bdf8" stroke-width="1.2" />
+  <rect x="344" y="92" width="272" height="34" rx="10" fill="#0c2638" />
+  <rect x="344" y="114" width="272" height="12" fill="#0c2638" />
+  <text x="362" y="114" class="sans" font-size="12" font-weight="700" fill="#7dd3fc">2 · ASSIGNMENT CORRELATION</text>
+  <text x="362" y="148" class="mono" font-size="12" font-weight="600" fill="#f8fafc">begin_assignment / finish</text>
+  <text x="362" y="172" class="sans" font-size="11" fill="#cbd5e1">Frozen <tspan class="mono" fill="#e2e8f0">Assignment</tspan> dataclass:</text>
+  <text x="362" y="191" class="mono" font-size="10.5" fill="#94a3b8">• assignment_id (UUID4) · UTC</text>
+  <text x="362" y="208" class="mono" font-size="10.5" fill="#94a3b8">• role, backend, model, slot, task</text>
+  <text x="362" y="232" class="sans" font-size="11" fill="#cbd5e1">Receipts: <tspan class="mono" fill="#34d399">assignment.started</tspan></text>
+  <text x="362" y="250" class="sans" font-size="11" fill="#cbd5e1">          <tspan class="mono" fill="#34d399">assignment.ended</tspan></text>
+  <text x="362" y="272" class="mono" font-size="10" fill="#7dd3fc">completed | released | error | interrupted</text>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="616" y1="190" x2="650" y2="190" stroke="#fb7185" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Stage 3: Safe Profile Deletion -->
+  <rect x="652" y="92" width="272" height="196" rx="10" fill="url(#card-rose)" stroke="#34d399" stroke-width="1.2" />
+  <rect x="652" y="92" width="272" height="34" rx="10" fill="#0d2e26" />
+  <rect x="652" y="114" width="272" height="12" fill="#0d2e26" />
+  <text x="670" y="114" class="sans" font-size="12" font-weight="700" fill="#6ee7b7">3 · PROFILE RETIREMENT</text>
+  <text x="670" y="148" class="mono" font-size="12" font-weight="600" fill="#f8fafc">delete_worker_profile(...)</text>
+  <text x="670" y="172" class="sans" font-size="11" fill="#cbd5e1">4 ordered fail-closed gates:</text>
+  <text x="670" y="191" class="mono" font-size="10.5" fill="#94a3b8">1. profile_id == profile["id"]</text>
+  <text x="670" y="208" class="mono" font-size="10.5" fill="#94a3b8">2. assert_inactive(profile)</text>
+  <text x="670" y="225" class="mono" font-size="10.5" fill="#94a3b8">3. all phase == "terminal"</text>
+  <text x="670" y="242" class="mono" font-size="10.5" fill="#94a3b8">4. archive(...) → remove()</text>
+  <text x="670" y="272" class="mono" font-size="10.5" fill="#fb7185">reject → ProfileDeletionRejected</text>
+
+  <!-- Footer bar -->
+  <line x1="36" y1="312" x2="924" y2="312" stroke="#1e293b" stroke-width="1" />
+  <text x="36" y="336" class="sans" font-size="11" fill="#64748b">open201miles · mile201 control ecosystem · boundaries.network = "none" · boundaries.data = "user-local"</text>
+  <text x="924" y="336" text-anchor="end" class="mono" font-size="11" fill="#64748b">alias: archive_then_remove_profile</text>
+</svg>

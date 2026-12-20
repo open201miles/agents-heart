@@ -1,6 +1,14 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- Visual architecture overview SVG (`assets/lifecycle-overview.svg`, matching the banner palette, zero external references) and dual Mermaid diagrams (`sequenceDiagram` for assignment correlation and `flowchart TD` for the fail-closed `delete_worker_profile` gate) in both `README.md` and `README_de.md`.
+- Complete bilingual reference tables for `ROLE_CONTRACTS`, receipt event schemas, terminal statuses, all 5 `ProfileDeletionRejected` error codes, and verified `open201miles` ecosystem cross-links.
+- Quick navigation with reciprocal EN/DE anchors, CI/dependency/typing/network/ecosystem badges, and attribution notice (`Idee & Abnahme: Geiger · Textassistenz: LLM-gestützt`).
+
+### Changed
+- Updated stale `pytest` badge (`25 passed` → `26 passed`) and verification date (`2026-12-06` → `2026-12-20`) in `README.md`, `README_de.md`, and `llms.txt` (`Last-checked`), plus added canonical `open201miles/agents-heart` URL and complete contract details in `llms.txt` while keeping version `0.2.0` unchanged.
+
 ### Fixed
 - Security contact fallback (2026-12-14): private vulnerability reporting is not enabled for this repository and blank issues are disabled, so `SECURITY.md` (EN/DE) now adds a detail-free "Security contact request" issue template as fallback and `CODE_OF_CONDUCT.md` routes conduct reports to a detail-free "Conduct contact request" template instead of the security advisory form. No monitored mailbox; response times are best-effort targets. Contract test `test_contact_fallback_works_while_private_reporting_is_disabled`.
 - Aligned `tests/test_metadata.py` manifest visibility assertion (`"public"`) with `ellmos-module.v2.json` and public repository state to restore CI on `main` and unblock Dependabot PRs.
