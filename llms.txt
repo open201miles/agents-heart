@@ -3,26 +3,38 @@
 > Provider-neutral Python control library (`v0.2.0`) for worker role contract authorization, assignment start/end correlation, and fail-closed worker profile deletion.
 
 ## Key Facts
+- **Repository:** `https://github.com/open201miles/agents-heart`
 - **Package:** `agents-heart` (`src/agents_heart/__init__.py`, PEP 561 `py.typed`)
 - **Python:** `>=3.11` (CI verified on 3.11, 3.12, 3.13 across Linux, Windows, macOS)
+- **Tests:** 26 passed (`pytest -ra -v`), `ruff check .` clean
 - **Runtime Dependencies:** None (pure Python standard library)
 - **Network Access:** None (`boundaries.network: "none"`)
 - **License:** MIT ([LICENSE](LICENSE))
 - **Languages:** English ([README.md](README.md)), German ([README_de.md](README_de.md))
-- **Last-checked:** 2026-12-06
+- **Last-checked:** 2026-12-20
 
 ## Core Interfaces
-- `authorize_role(role_id: str, mode: str) -> RoleContract`: Fail-closed role & execution mode check (`safe` / `full`). Raises `AssignmentDenied`.
-- `begin_assignment(..., event_recorder) -> Assignment`: Emits `assignment.started` receipt with immutable `Assignment` ID and UTC timestamp.
+- `authorize_role(role_id: str, mode: str) -> RoleContract`: Fail-closed role & execution mode check (`role_id` in `{"hintergrund_worker", "task_worker", "boss_routing", "expert_role"}`; `mode` in `{"safe", "full"}`; required rights `task.claim`, `task.execute`). Raises `AssignmentDenied`.
+- `begin_assignment(..., event_recorder) -> Assignment`: Emits `assignment.started` receipt with immutable `Assignment` ID (UUID4) and UTC timestamp.
 - `finish_assignment(assignment, status, event_recorder, result="", reason="") -> None`: Emits `assignment.ended` receipt for terminal status (`completed`, `released`, `error`, `interrupted`).
-- `delete_worker_profile(profile_id, profile, *, assert_inactive, terminal_records, archive, remove) -> bool`: Enforces inactivity and `phase == "terminal"` archive verification before deletion. Raises `ProfileDeletionRejected`.
+- `delete_worker_profile(profile_id, profile, *, assert_inactive, terminal_records, archive, remove) -> bool`: Enforces identity, inactivity, and `phase == "terminal"` archive verification before deletion. Raises `ProfileDeletionRejected` with code in `{"profile_identity_invalid", "profile_identity_mismatch", "execution_proof_required", "deletion_port_unavailable", "terminal_receipts_unconfirmed"}`.
 - `archive_then_remove_profile`: Alias of `delete_worker_profile`.
 
 ## Documentation & Entrypoints
-- [README.md](README.md) — English overview, installation, and usage examples
-- [README_de.md](README_de.md) — German documentation
+- [README.md](README.md) — English overview, Mermaid diagrams, schemas, installation, and usage examples
+- [README_de.md](README_de.md) — German documentation (1:1 structural parity)
+- [assets/lifecycle-overview.svg](assets/lifecycle-overview.svg) — Visual overview of the three fail-closed seams
 - [SKILL.md](SKILL.md) — Agent skill specification
-- [ellmos-module.v2.json](ellmos-module.v2.json) — Canonical ellmos module manifest (v2)
+- [ellmos-module.v2.json](ellmos-module.v2.json) — Canonical module manifest (v2)
 - [CONTRIBUTING.md](CONTRIBUTING.md) — Development and test gates (`ruff check .`, `pytest -ra -v`)
 - [SECURITY.md](SECURITY.md) — Security boundaries and private reporting
 - [CHANGELOG.md](CHANGELOG.md) — Version history
+
+## Related Ecosystem (`open201miles`)
+- `open201miles/clutch` — Provider-neutral LLM router and model orchestration engine
+- `open201miles/coma` — Agent process lifecycle layer
+- `open201miles/condition-gates` — Persistent evidence-backed condition gates
+- `open201miles/hook-master` — Local-first pointer registry for agent hooks
+- `open201miles/source-resolver` — Role-based source resolution for agent skills
+- `open201miles/marblerun` — Local-first autonomous LLM agent chain orchestration
+- `open201miles/201miles-tests` — B/O/E evaluation framework for `SKILL.md`-based agent hubs
