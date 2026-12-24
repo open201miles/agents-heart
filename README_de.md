@@ -6,14 +6,12 @@
 
 [![Version](https://img.shields.io/badge/Version-0.2.0-blue)](pyproject.toml)
 [![CI](https://github.com/open201miles/agents-heart/actions/workflows/ci.yml/badge.svg)](https://github.com/open201miles/agents-heart/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/pytest-26%20bestanden-brightgreen)](tests/)
 [![Python](https://img.shields.io/badge/Python-3.11%20|%203.12%20|%203.13-blue)](pyproject.toml)
 [![Abhängigkeiten](https://img.shields.io/badge/Abhängigkeiten-keine%20(stdlib)-success)](pyproject.toml)
 [![Typisierung](https://img.shields.io/badge/Typisierung-PEP%20561%20(py.typed)-blue)](src/agents_heart/py.typed)
 [![Netzwerk](https://img.shields.io/badge/Netzwerk-keines%20(offline)-success)](ellmos-module.v2.json)
 [![Ökosystem](https://img.shields.io/badge/Ökosystem-open201miles-blueviolet)](https://github.com/open201miles)
 [![LLM-Ready](https://img.shields.io/badge/LLM--Ready-llms.txt-orange)](llms.txt)
-[![Geprüft](https://img.shields.io/badge/geprüft-2026--12--20-informational)](CHANGELOG.md)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-green)](LICENSE)
 
 **Sprache / Language:** [English](README.md) | **Deutsch**
