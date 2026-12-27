@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 ### Added
+- Document the English and German README files and changelog in the v2 module manifest so installed help can locate them.
 - Visual architecture overview SVG (`assets/lifecycle-overview.svg`, matching the banner palette, zero external references) and dual Mermaid diagrams (`sequenceDiagram` for assignment correlation and `flowchart TD` for the fail-closed `delete_worker_profile` gate) in both `README.md` and `README_de.md`.
 - Complete bilingual reference tables for `ROLE_CONTRACTS`, receipt event schemas, terminal statuses, all 5 `ProfileDeletionRejected` error codes, and verified `open201miles` ecosystem cross-links.
 - Quick navigation with reciprocal EN/DE anchors, CI/dependency/typing/network/ecosystem badges, and attribution notice (`Idee & Abnahme: Geiger · Textassistenz: LLM-gestützt`).
