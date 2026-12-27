@@ -11,6 +11,12 @@
   "entrypoints": {
     "library": "agents_heart"
   },
+  "languages": ["de", "en"],
+  "docs": {
+    "readme": "README.md",
+    "doc_de": "README_de.md",
+    "changelog": "CHANGELOG.md"
+  },
   "provides": [
     "control.agents.role-contracts",
     "control.agents.assignment-auth",
