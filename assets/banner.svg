@@ -102,7 +102,7 @@
     <!-- Top Category Badge -->
     <g transform="translate(0, 48)">
       <rect width="308.8" height="24" rx="5" fill="#fb7185" fill-opacity="0.14" stroke="#fb7185" stroke-width="1"/>
-      <text x="12" y="16" class="font-mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#fb7185">ELLMOS-AI // LIFECYCLE // AGENT CONTROL</text>
+      <text x="12" y="16" class="font-mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#fb7185">MILE201 // LIFECYCLE // AGENT CONTROL</text>
     </g>
 
     <!-- Repository Title -->
