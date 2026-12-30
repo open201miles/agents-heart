@@ -196,6 +196,25 @@ assert success is True
 
 <a id="5-contracts-schemas-and-error-codes"></a>
 <a id="contracts"></a>
+### Confirm a role for an interface
+
+A host can use `agents_heart.interfaces.InterfaceChoice` to identify one agent revision
+by its module commit, interface, owning device, local consent scope, profile and role
+revision. Display names do not enter the comparison. The host checks these values and
+the permission to use the service before making an offer, then repeats the checks before
+each delivery. Store only a confirmed selection. Leave an unassigned interface idle.
+
+```python
+from agents_heart.interfaces import resolve_interface_choice
+
+choice = resolve_interface_choice(current_choices, selected_fingerprint, confirmed=user_confirmed)
+```
+
+The function raises `AssignmentDenied` for missing consent, malformed input, a changed
+selection or multiple matches. It never falls back to another role. A fingerprint is only
+a comparison value. The host remains responsible for authorization, storage, revocation
+and execution. Never use a token or a personal account number as an input.
+
 ## 5. Contracts, Schemas & Error Codes
 
 ### Built-In `ROLE_CONTRACTS`
