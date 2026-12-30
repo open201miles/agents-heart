@@ -196,6 +196,26 @@ assert erfolg is True
 
 <a id="5-contracts-schemas-and-error-codes"></a>
 <a id="contracts"></a>
+### Eine Rolle für eine Schnittstelle bestätigen
+
+Mit `agents_heart.interfaces.InterfaceChoice` bezeichnet der Host eine bestimmte Fassung
+eines Agenten. Für den Vergleich zählen der Modulstand, die Schnittstelle, das gekoppelte
+Gerät, der Umfang der lokalen Freigabe und die Fassungen von Profil und Rolle. Der
+Anzeigename spielt dabei keine Rolle. Der Host prüft diese Angaben und die Berechtigung
+vor der Auswahl und vor jeder Übergabe. Er speichert nur eine bestätigte Wahl. Ohne
+Zuweisung ruht die Schnittstelle.
+
+```python
+from agents_heart.interfaces import resolve_interface_choice
+
+choice = resolve_interface_choice(current_choices, selected_fingerprint, confirmed=user_confirmed)
+```
+
+Bei fehlender Zustimmung, ungültigen Werten, geändertem Stand oder mehreren Treffern
+meldet die Funktion `AssignmentDenied`. Sie weicht nie auf eine andere Rolle aus. Der
+Prüfwert dient nur dem Vergleich. Freigabe, Speicherung, Widerruf und Ausführung liegen
+beim Host. Zugangsschlüssel und persönliche Kontonummern bleiben außen vor.
+
 ## 5. Verträge, Schemata & Fehlercodes
 
 ### Eingebaute `ROLE_CONTRACTS`
